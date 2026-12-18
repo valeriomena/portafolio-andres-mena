@@ -10,11 +10,23 @@ export const siteConfig = {
   location: 'Bogotá, Colombia',
   availability: 'Trabajo remoto con PYMES, startups y emprendedores en LATAM',
   email: 'valerio_mena@hotmail.com',
+  whatsapp: '573003019962',
   linkedin: 'https://www.linkedin.com/in/andres-mena',
   github: 'https://github.com/valeriomena',
   // [CONFIRMAR] Reemplaza por tu URL real de Cal.com y tu endpoint de Formspree
   calLink: 'https://cal.com/tu-usuario/diagnostico',
   formspreeEndpoint: 'https://formspree.io/f/tu-form-id',
+};
+
+export const contact = {
+  // Obtén el ID en https://formspree.io -> New Form -> copiar el código tras /f/ (ej. "xyzabcde")
+  formspreeId: 'TU_FORMSPREE_ID',
+  // Reemplaza por tu URL real de Cal.com (ej. "https://cal.com/valeriomena/diagnostico")
+  calUrl: 'https://cal.com/tu-usuario/diagnostico',
+  email: 'valerio_mena@hotmail.com',
+  whatsapp: '573003019962',
+  linkedin: 'https://www.linkedin.com/in/andres-mena',
+  github: 'https://github.com/valeriomena',
 };
 
 export const navLinks = [
@@ -36,7 +48,8 @@ export const heroContent = {
 export const problemsContent = {
   eyebrow: 'Problemas que resuelvo',
   title: 'Cuando el negocio crece más rápido que tus controles',
-  subtitle: 'Si te reconoces en alguno de estos escenarios, el problema no es falta de esfuerzo: es falta de estructura de datos.',
+  subtitle:
+    'Si te reconoces en alguno de estos escenarios, el problema no es falta de esfuerzo: es falta de estructura de datos.',
   items: [
     {
       icon: 'TrendingDown',
@@ -65,7 +78,8 @@ export const problemsContent = {
 export const servicesContent = {
   eyebrow: 'Servicios',
   title: 'Soluciones acotadas para ordenar números y operación',
-  subtitle: 'Cada servicio se entrega con alcance definido, documentación clara y foco en decisiones accionables.',
+  subtitle:
+    'Cada servicio se entrega con alcance definido, documentación clara y foco en decisiones accionables.',
   items: [
     {
       id: 'tableros-bi',
@@ -133,27 +147,32 @@ export const servicesContent = {
 export const processContent = {
   eyebrow: 'Cómo trabajo',
   title: 'Un proceso simple en cuatro pasos',
-  subtitle: 'Sin reuniones eternas ni tecnicismos innecesarios. Cada etapa entrega claridad antes de pasar a la siguiente.',
+  subtitle:
+    'Sin reuniones eternas ni tecnicismos innecesarios. Cada etapa entrega claridad antes de pasar a la siguiente.',
   steps: [
     {
       number: '01',
       title: 'Diagnóstico',
-      description: 'Revisamos tu situación actual, tus datos o flujos y definimos el alcance exacto.',
+      description:
+        'Revisamos tu situación actual, tus datos o flujos y definimos el alcance exacto.',
     },
     {
       number: '02',
       title: 'Diseño y modelo',
-      description: 'Estructuramos la lógica, las métricas o la arquitectura antes de construir.',
+      description:
+        'Estructuramos la lógica, las métricas o la arquitectura antes de construir.',
     },
     {
       number: '03',
       title: 'Implementación',
-      description: 'Desarrollamos el tablero, modelo o aplicación web con validaciones claras.',
+      description:
+        'Desarrollamos el tablero, modelo o aplicación web con validaciones claras.',
     },
     {
       number: '04',
       title: 'Entrega y ajuste',
-      description: 'Probamos juntos, ajustamos detalles y dejamos todo listo para operar.',
+      description:
+        'Probamos juntos, ajustamos detalles y dejamos todo listo para operar.',
     },
   ],
 };
@@ -161,7 +180,8 @@ export const processContent = {
 export const caseStudiesContent = {
   eyebrow: 'Casos de estudio',
   title: 'Trabajo aplicado en finanzas, operación y software',
-  subtitle: 'Proyectos propios desplegados en producción y experiencia real gestionando métricas, auditoría y equipos.',
+  subtitle:
+    'Proyectos propios desplegados en producción y experiencia real gestionando métricas, auditoría y equipos.',
   primaryCases: [
     {
       id: 'yabal-admin',
@@ -180,18 +200,60 @@ export const caseStudiesContent = {
         'IA 2 (combos y promociones): analiza ventas históricas y stock para sugerir combos con descuento sobre productos lentos.',
         'Módulo financiero en vivo: calcula punto de equilibrio desde costos fijos, costos variables y ventas.',
       ],
-      result: 'Centraliza la operación diaria en una sola app, reduce la captura manual y elimina el cálculo aislado de punto de equilibrio.',
-      stack: ['TypeScript', 'React', 'Vite', 'Node.js', 'Express', 'MongoDB Atlas', 'Google Gemini', 'Vercel', 'Render'],
+      result:
+        'Centraliza la operación diaria en una sola app, reduce la captura manual y elimina el cálculo aislado de punto de equilibrio.',
+      stack: [
+        'TypeScript',
+        'React',
+        'Vite',
+        'Node.js',
+        'Express',
+        'MongoDB Atlas',
+        'Google Gemini',
+        'Vercel',
+        'Render',
+      ],
       demoUrl: 'https://yabal-app.vercel.app/',
       repoUrl: 'https://github.com/valeriomena/yabal-admin',
       media: [
-              { src: '/images/yabal/dashboard-home.png', alt: 'Panel Operativo Yabal' },
-              { src: '/images/yabal/03-catalogo.png', alt: 'Inventario actual de catálogo' },
-              { src: '/images/yabal/05-compras-lista.png', alt: 'Carga masiva por Excel y facturas registradas' },
-              { src: '/images/yabal/arquitectura.png', alt: 'Diagrama de arquitectura de Yabal Admin' },
-              { src: '/images/yabal/ia-ocr-factura.gif', alt: 'GIF: carga asistida de factura con OCR de Gemini' },
-              { src: '/images/yabal/ia-combos-promociones.gif', alt: 'GIF: generación de combos y promociones con IA' },
-            ],
+        { src: '/images/yabal/dashboard-home.png', alt: 'Panel Operativo Yabal' },
+        { src: '/images/yabal/03-catalogo.png', alt: 'Inventario actual de catálogo' },
+        { src: '/images/yabal/05-compras-lista.png', alt: 'Carga masiva por Excel y facturas registradas' },
+        { src: '/images/yabal/arquitectura.png', alt: 'Diagrama de arquitectura de Yabal Admin' },
+        { src: '/images/yabal/ia-ocr-factura.gif', alt: 'GIF: carga asistida de factura con OCR de Gemini' },
+        { src: '/images/yabal/ia-combos-promociones.gif', alt: 'GIF: generación de combos y promociones con IA' },
+      ],
+      // Diagramas técnicos para el modal "Ver lógica ▸"
+      diagrams: [
+        {
+          tab: 'Arquitectura',
+          src: '/images/Diagramas/diagrama-01-arquitectura_.svg',
+          alt: 'Diagrama de arquitectura de Yabal Admin: React/Vite en Vercel, Node/Express en Render, MongoDB Atlas y Google Gemini',
+          description:
+            'Frontend React + Vite, backend Node/Express, MongoDB Atlas y Google Gemini para OCR de facturas y combos.',
+        },
+        {
+          tab: 'IA — OCR factura',
+          src: '/images/Diagramas/diagrama-02-flujo-ia-ocr.svg',
+          alt: 'Flujo de OCR: usuario sube foto de factura, Gemini extrae datos y autocompleta el formulario de compra',
+          description:
+            'Foto de factura → OCR con Gemini → extracción de datos → formulario de compra autocompletado → guardado en MongoDB.',
+        },
+        {
+          tab: 'IA — Combos',
+          src: '/images/Diagramas/diagrama-03-flujo-ia-combos.svg',
+          alt: 'Flujo de combos: ventas históricas y stock analizados por Gemini, sugerencia de combos y descuento calculado',
+          description:
+            'Ventas históricas + stock → Gemini identifica productos de rotación lenta → promoción con descuento calculado.',
+        },
+        {
+          tab: 'Financiero',
+          src: '/images/Diagramas/diagrama-04-flujo-financiero.svg',
+          alt: 'Flujo financiero: costos fijos, costos variables y ventas alimentan el cálculo de punto de equilibrio en vivo',
+          description:
+            'Costos fijos + variables + ventas → cálculo en vivo del punto de equilibrio → umbral de unidades y lectura financiera.',
+        },
+      ],
     },
     {
       id: 'bliss-esmalte',
@@ -210,14 +272,50 @@ export const caseStudiesContent = {
         'Módulo financiero: punto de equilibrio, ventas mensuales, costos fijos/variables y asignación de comisiones.',
         'Botón de WhatsApp con mensaje predeterminado (app en móvil o WhatsApp Web en PC).',
       ],
-      result: 'Unifica agenda, seguimiento de clientes, comisiones y finanzas en un solo flujo desplegado en Netlify y Render (bliss-esmalte-api).',
-      stack: ['React 18', 'Vite 5', 'React Router 6', 'Tailwind 3', 'Node.js', 'Express 4', 'Mongoose 7', 'JWT', 'node-cron', 'Netlify', 'Render'],
+      result:
+        'Unifica agenda, seguimiento de clientes, comisiones y finanzas en un solo flujo desplegado en Netlify y Render (bliss-esmalte-api).',
+      stack: [
+        'React 18',
+        'Vite 5',
+        'React Router 6',
+        'Tailwind 3',
+        'Node.js',
+        'Express 4',
+        'Mongoose 7',
+        'JWT',
+        'node-cron',
+        'Netlify',
+        'Render',
+      ],
       demoUrl: 'https://bliss-esmalte.netlify.app/',
       repoUrl: 'https://github.com/valeriomena/bliss-esmalte',
       media: [
-        // Reemplaza cuando tengas las 6-8 capturas, 1 GIF y 3 diagramas en public/images/bliss/
-        { src: '/images/bliss/vista-empleado-finanzas.gif', alt: 'GIF: vista de empleado y módulo financiero de Bliss Esmalté' },
         { src: '/images/bliss/modulo-financiero.png', alt: 'Módulo financiero: punto de equilibrio y comisiones' },
+        { src: '/images/bliss/vista-empleado-finanzas.gif', alt: 'GIF: vista de empleado y módulo financiero de Bliss Esmalté' },
+      ],
+      // Diagramas técnicos para el modal "Ver lógica ▸"
+      diagrams: [
+        {
+          tab: 'Arquitectura',
+          src: '/images/Diagramas/diagrama-01-arquitectura.svg',
+          alt: 'Diagrama de arquitectura de Bliss Esmalté: React 18 + Vite en Netlify, Node/Express en Render, MongoDB Atlas y módulos funcionales',
+          description:
+            'React 18 + Vite 5 en Netlify, Node/Express 4 en Render, MongoDB Atlas, módulos funcionales, node-cron y botón WhatsApp.',
+        },
+        {
+          tab: 'Financiero',
+          src: '/images/Diagramas/diagrama-02-flujo-financiero.svg',
+          alt: 'Flujo financiero de Bliss: costos fijos, variables y ventas mensuales calculan punto de equilibrio y comisiones',
+          description:
+            'Costos fijos + variables + ventas → punto de equilibrio y comisiones → indicadores por especialista y período.',
+        },
+        {
+          tab: 'Flujo empleado',
+          src: '/images/Diagramas/diagrama-03-flujo-empleado.svg',
+          alt: 'Flujo del empleado: agenda, atención, venta registrada, ingreso + comisión y alertas automáticas de citas',
+          description:
+            'Agenda → atención → venta → ingreso + comisión → alertas de próximas agendas, por vencer o confirmar.',
+        },
       ],
     },
     {
@@ -238,11 +336,19 @@ export const caseStudiesContent = {
         'Estandarización de trazabilidad bajo metodologías OKR / Hoshin Kanri.',
       ],
       // [CONFIRMAR] Verificar si el monto final a publicar es >$4.000 millones COP o >$480 millones según tu HV
-      result: 'Procesos de reintegro al Tesoro Nacional por más de $4.000 millones COP [CONFIRMAR cifra exacta].',
-      stack: ['Power BI', 'Excel Avanzado', 'PISIS', 'Simuladores Financieros', 'OKR / Hoshin Kanri'],
+      result:
+        'Procesos de reintegro al Tesoro Nacional por más de $4.000 millones COP [CONFIRMAR cifra exacta].',
+      stack: [
+        'Power BI',
+        'Excel Avanzado',
+        'PISIS',
+        'Simuladores Financieros',
+        'OKR / Hoshin Kanri',
+      ],
       demoUrl: null,
       repoUrl: null,
       media: [],
+      diagrams: [],
     },
     {
       id: 'movistar-fvd',
@@ -262,10 +368,16 @@ export const caseStudiesContent = {
         'Coordinación de aperturas comerciales junto a áreas técnicas.',
       ],
       result: '+25% promedio mensual en tasa de conversión durante el período reportado.',
-      stack: ['KPIs Comerciales', 'Análisis Territorial', 'Liderazgo en Campo', 'Optimización de Conversión'],
+      stack: [
+        'KPIs Comerciales',
+        'Análisis Territorial',
+        'Liderazgo en Campo',
+        'Optimización de Conversión',
+      ],
       demoUrl: null,
       repoUrl: null,
       media: [],
+      diagrams: [],
     },
   ],
   secondaryCases: [
@@ -289,22 +401,26 @@ export const caseStudiesContent = {
 export const resourcesContent = {
   eyebrow: 'Recursos',
   title: 'Guías prácticas en preparación',
-  subtitle: 'Notas directas para resolver dudas frecuentes antes de invertir en tableros, modelos o desarrollo a medida.',
+  subtitle:
+    'Notas directas para resolver dudas frecuentes antes de invertir en tableros, modelos o desarrollo a medida.',
   items: [
     {
       tag: 'Próximamente · KPIs',
       title: 'Cómo elegir qué KPIs de ventas y margen mirar cada semana',
-      description: 'Define indicadores accionables para PYMES que quieren dejar de revisar decenas de cifras sin contexto.',
+      description:
+        'Define indicadores accionables para PYMES que quieren dejar de revisar decenas de cifras sin contexto.',
     },
     {
       tag: 'Próximamente · Arquitectura',
       title: 'Cuándo pasar de hojas de Excel sueltas a un tablero o una app web',
-      description: 'Criterios claros para saber si basta con ordenar Power Query o si conviene construir software propio.',
+      description:
+        'Criterios claros para saber si basta con ordenar Power Query o si conviene construir software propio.',
     },
     {
       tag: 'Próximamente · Finanzas',
       title: 'Cómo armar un modelo de costos y precios sin perder margen',
-      description: 'Separa costos fijos, variables y mermas antes de definir tarifas, combos o promociones.',
+      description:
+        'Separa costos fijos, variables y mermas antes de definir tarifas, combos o promociones.',
     },
   ],
 };
@@ -312,7 +428,8 @@ export const resourcesContent = {
 export const socialProofContent = {
   eyebrow: 'Respaldo y credenciales',
   title: 'Experiencia comprobable en datos, operación y desarrollo',
-  subtitle: 'Aún no publico testimonios escritos en esta página; respaldo mi trabajo con formación, métricas documentadas y referencias verificables.',
+  subtitle:
+    'Aún no publico testimonios escritos en esta página; respaldo mi trabajo con formación, métricas documentadas y referencias verificables.',
   metrics: [
     { value: '+25%', label: 'Promedio mensual en tasa de conversión (Movistar)' },
     { value: '+20%', label: 'Incremento en ventas en menos de 3 meses (Tigo)' },
@@ -323,13 +440,16 @@ export const socialProofContent = {
     'Tecnología en Sistematización de Datos — Univ. Distrital Francisco José de Caldas',
     'Desarrollo Web Full Stack — Ada School / PROtalento',
   ],
-  referencesNote: 'Referencias laborales y de proyectos disponibles bajo solicitud (sujeto a autorización previa de cada contacto).',
+  referencesNote:
+    'Referencias laborales y de proyectos disponibles bajo solicitud (sujeto a autorización previa de cada contacto).',
 };
 
 export const contactContent = {
   eyebrow: 'Contacto',
   title: 'Cuéntame qué está frenando tus reportes, tus números o tu operación',
-  subtitle: 'Podemos revisar tu caso en una llamada breve de diagnóstico o por mensaje. Respondo con una ruta clara y sin compromiso.',
+  subtitle:
+    'Podemos revisar tu caso en una llamada breve de diagnóstico o por mensaje. Respondo con una ruta clara y sin compromiso.',
   primaryCTA: 'Agendar diagnóstico',
-  helperText: 'Sin formularios largos ni información sensible: basta un resumen de 3 a 5 líneas.',
+  helperText:
+    'Sin formularios largos ni información sensible: basta un resumen de 3 a 5 líneas.',
 };

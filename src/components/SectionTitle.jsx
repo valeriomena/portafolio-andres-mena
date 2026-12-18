@@ -1,8 +1,10 @@
+import { Reveal } from './Reveal';
+
 export function SectionTitle({ eyebrow, title, subtitle, align = 'left' }) {
   const alignment = align === 'center' ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl';
 
   return (
-    <div className={`mb-12 ${alignment}`}>
+    <Reveal className={`mb-12 ${alignment}`}>
       {eyebrow && (
         <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-brand-primary">
           {eyebrow}
@@ -16,6 +18,6 @@ export function SectionTitle({ eyebrow, title, subtitle, align = 'left' }) {
           {subtitle}
         </p>
       )}
-    </div>
+    </Reveal>
   );
 }

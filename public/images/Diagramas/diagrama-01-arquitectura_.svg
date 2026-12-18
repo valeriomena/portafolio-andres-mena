@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" font-family="Inter, sans-serif">
+  <rect width="1200" height="650" fill="#FFFFFF"/>
+  <text x="600" y="45" text-anchor="middle" font-size="24" font-weight="700" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif">Bliss Esmalté — Arquitectura</text>
+
+  <!-- Frontend -->
+  <rect x="60" y="110" width="300" height="160" rx="12" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="210" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A8A">Frontend</text>
+  <text x="210" y="180" text-anchor="middle" font-size="14" fill="#0F172A">React 18 + Vite 5</text>
+  <text x="210" y="205" text-anchor="middle" font-size="14" fill="#475569">React Router 6</text>
+  <text x="210" y="230" text-anchor="middle" font-size="14" fill="#475569">Tailwind CSS 3</text>
+  <text x="210" y="255" text-anchor="middle" font-size="12" fill="#0F766E" font-weight="600">Netlify</text>
+
+  <!-- Backend -->
+  <rect x="450" y="110" width="300" height="160" rx="12" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="600" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A8A">Backend</text>
+  <text x="600" y="180" text-anchor="middle" font-size="14" fill="#0F172A">Node.js + Express 4</text>
+  <text x="600" y="205" text-anchor="middle" font-size="14" fill="#475569">JWT · bcryptjs · helmet</text>
+  <text x="600" y="230" text-anchor="middle" font-size="14" fill="#475569">Joi/Celebrate · node-cron</text>
+  <text x="600" y="255" text-anchor="middle" font-size="12" fill="#0F766E" font-weight="600">Render: bliss-esmalte-api</text>
+
+  <!-- DB -->
+  <rect x="840" y="110" width="300" height="160" rx="12" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="990" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A8A">Base de datos</text>
+  <text x="990" y="185" text-anchor="middle" font-size="14" fill="#0F172A">MongoDB Atlas</text>
+  <text x="990" y="215" text-anchor="middle" font-size="14" fill="#475569">Mongoose 7</text>
+  <text x="990" y="245" text-anchor="middle" font-size="12" fill="#475569">Colecciones: usuarios, citas, clientes, ventas, comisiones</text>
+
+  <!-- Módulos -->
+  <rect x="60" y="380" width="360" height="100" rx="10" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+  <text x="240" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">Módulos funcionales</text>
+  <text x="240" y="440" text-anchor="middle" font-size="13" fill="#0F172A">Agendamiento · alertas de citas · clientes</text>
+  <text x="240" y="462" text-anchor="middle" font-size="13" fill="#0F172A">vista por empleado · financiero · comisiones</text>
+
+  <rect x="450" y="380" width="360" height="100" rx="10" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+  <text x="630" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">Automatización</text>
+  <text x="630" y="440" text-anchor="middle" font-size="13" fill="#0F172A">node-cron para recordatorios y</text>
+  <text x="630" y="462" text-anchor="middle" font-size="13" fill="#0F172A">alertas de agendas próximas</text>
+
+  <rect x="840" y="380" width="300" height="100" rx="10" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+  <text x="990" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">Integración</text>
+  <text x="990" y="440" text-anchor="middle" font-size="13" fill="#0F172A">Botón WhatsApp:</text>
+  <text x="990" y="462" text-anchor="middle" font-size="13" fill="#0F172A">app móvil / WhatsApp Web</text>
+
+  <!-- Flechas -->
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E3A8A"/>
+    </marker>
+  </defs>
+  <line x1="360" y1="190" x2="445" y2="190" stroke="#1E3A8A" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="750" y1="190" x2="835" y2="190" stroke="#1E3A8A" stroke-width="2" marker-end="url(#ar)"/>
+
+  <text x="600" y="560" text-anchor="middle" font-size="13" fill="#475569">Deploy: frontend en Netlify · backend en Render (bliss-esmalte-api)</text>
+  <text x="600" y="590" text-anchor="middle" font-size="13" fill="#475569">Repositorio: github.com/valeriomena/bliss-esmalte</text>
+  <text x="600" y="620" text-anchor="middle" font-size="13" fill="#475569">Demo: bliss-esmalte.netlify.app</text>
+</svg>

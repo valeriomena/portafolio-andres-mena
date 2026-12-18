@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Inter, sans-serif">
+  <rect width="1200" height="500" fill="#FFFFFF"/>
+  <text x="600" y="45" text-anchor="middle" font-size="24" font-weight="700" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif">Flujo del empleado — Agenda → atención → venta → ingreso y alertas</text>
+
+  <defs>
+    <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E3A8A"/>
+    </marker>
+  </defs>
+
+  <!-- Paso 1 -->
+  <rect x="40" y="140" width="200" height="110" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="140" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">1. Agenda / cita</text>
+  <text x="140" y="200" text-anchor="middle" font-size="13" fill="#0F172A">Turno programado</text>
+  <text x="140" y="222" text-anchor="middle" font-size="13" fill="#0F172A">para el especialista</text>
+
+  <!-- Paso 2 -->
+  <rect x="290" y="140" width="200" height="110" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="390" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">2. Atención</text>
+  <text x="390" y="200" text-anchor="middle" font-size="13" fill="#0F172A">Cliente atendido</text>
+  <text x="390" y="222" text-anchor="middle" font-size="13" fill="#0F172A">en el salón</text>
+
+  <!-- Paso 3 -->
+  <rect x="540" y="140" width="200" height="110" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="640" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">3. Venta registrada</text>
+  <text x="640" y="200" text-anchor="middle" font-size="13" fill="#0F172A">Servicio y monto</text>
+  <text x="640" y="222" text-anchor="middle" font-size="13" fill="#0F172A">asociados</text>
+
+  <!-- Paso 4 -->
+  <rect x="790" y="140" width="200" height="110" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="890" y="175" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">4. Ingreso</text>
+  <text x="890" y="200" text-anchor="middle" font-size="13" fill="#0F172A">del empleado</text>
+  <text x="890" y="222" text-anchor="middle" font-size="13" fill="#0F172A">+ comisión calculada</text>
+
+  <!-- Alertas -->
+  <rect x="440" y="320" width="320" height="90" rx="10" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+  <text x="600" y="355" text-anchor="middle" font-size="14" font-weight="700" fill="#0F766E">Alertas automáticas</text>
+  <text x="600" y="380" text-anchor="middle" font-size="13" fill="#0F172A">Próximas agendas · por vencer · por confirmar</text>
+
+  <!-- Flechas -->
+  <line x1="240" y1="195" x2="285" y2="195" stroke="#1E3A8A" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="490" y1="195" x2="535" y2="195" stroke="#1E3A8A" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="740" y1="195" x2="785" y2="195" stroke="#1E3A8A" stroke-width="2" marker-end="url(#a5)"/>
+  <line x1="890" y1="250" x2="650" y2="315" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a5)"/>
+
+  <text x="600" y="460" text-anchor="middle" font-size="13" fill="#475569">Objetivo: reducir ausencias y dar visibilidad del desempeño por especialista</text>
+</svg>

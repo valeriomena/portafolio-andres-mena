@@ -1,35 +1,72 @@
 <!doctype html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andrés Mena — Data/BI, Finanzas Operativas y Full Stack</title>
 
-    <!-- SEO Básico -->
-    <title>Andrés Mena — Data/BI, Finanzas Operativas y Desarrollo Web Full Stack</title>
-    <meta
-      name="description"
-      content="Ayudo a PYMES, startups y emprendedores de LATAM a ordenar sus números con Power BI, Excel avanzado y desarrollo web full stack con IA aplicada."
-    />
-    <meta name="author" content="Andrés Mena" />
+    <!-- Evita flash de tema (FOUC) antes de cargar el bundle de Vite -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.style.colorScheme = theme;
+        } catch (e) {
+          // Si localStorage está bloqueado, no interrumpir el render
+        }
+      })();
+    </script>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Andrés Mena — Data/BI, Finanzas y Desarrollo Web Full Stack" />
-    <meta
-      property="og:description"
-      content="Convierte datos dispersos y procesos lentos en decisiones con claridad. Tableros de control, modelos financieros y apps web con IA aplicada."
-    />
-    <meta property="og:locale" content="es_CO" />
+    <style>
+      :root {
+        --bg-canvas: #ffffff;
+        --bg-surface: #f8fafc;
+        --border-color: #e2e8f0;
+        --text-main: #0f172a;
+        --text-secondary: #475569;
+        --brand-primary: #1e3a8a;
+        --brand-accent: #0f766e;
+      }
 
-    <!-- Google Fonts: Plus Jakarta Sans + Inter + JetBrains Mono -->
+      html.dark {
+        --bg-canvas: #0b1220;
+        --bg-surface: #111827;
+        --border-color: #1f2937;
+        --text-main: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --brand-primary: #3b82f6;
+        --brand-accent: #14b8a6;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-canvas text-text-main font-sans antialiased">
+  <body class="bg-canvas font-sans text-text-main antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

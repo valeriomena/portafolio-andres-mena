@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Inter, sans-serif">
+  <rect width="1200" height="500" fill="#FFFFFF"/>
+  <text x="600" y="45" text-anchor="middle" font-size="24" font-weight="700" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif">Flujo financiero — Punto de equilibrio en vivo</text>
+
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1E3A8A"/>
+    </marker>
+    <marker id="a3b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+
+  <!-- Inputs -->
+  <rect x="60" y="110" width="220" height="80" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="170" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Costos fijos</text>
+  <text x="170" y="170" text-anchor="middle" font-size="13" fill="#0F172A">Alquiler, nómina, etc.</text>
+
+  <rect x="60" y="210" width="220" height="80" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="170" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Costos variables</text>
+  <text x="170" y="270" text-anchor="middle" font-size="13" fill="#0F172A">Por unidad</text>
+
+  <rect x="60" y="310" width="220" height="80" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="170" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Ventas</text>
+  <text x="170" y="370" text-anchor="middle" font-size="13" fill="#0F172A">Ingresos y volumen</text>
+
+  <!-- Cálculo -->
+  <rect x="400" y="180" width="380" height="160" rx="12" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
+  <text x="590" y="215" text-anchor="middle" font-size="16" font-weight="700" fill="#0F766E">Cálculo en vivo</text>
+  <text x="590" y="245" text-anchor="middle" font-size="14" fill="#0F172A">Punto de equilibrio = Costos fijos ÷</text>
+  <text x="590" y="270" text-anchor="middle" font-size="14" fill="#0F172A">(Precio − Costo variable unitario)</text>
+  <text x="590" y="305" text-anchor="middle" font-size="13" fill="#475569">Actualización instantánea al cambiar inputs</text>
+
+  <!-- Output -->
+  <rect x="900" y="180" width="240" height="160" rx="12" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2"/>
+  <text x="1020" y="215" text-anchor="middle" font-size="16" font-weight="700" fill="#1E3A8A">Salida</text>
+  <text x="1020" y="245" text-anchor="middle" font-size="14" fill="#0F172A">Umbral de unidades</text>
+  <text x="1020" y="270" text-anchor="middle" font-size="14" fill="#0F172A">y en dinero</text>
+  <text x="1020" y="300" text-anchor="middle" font-size="13" fill="#475569">Lectura financiera</text>
+  <text x="1020" y="322" text-anchor="middle" font-size="13" fill="#475569">para decidir precios</text>
+
+  <!-- Flechas -->
+  <line x1="280" y1="150" x2="395" y2="215" stroke="#1E3A8A" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="280" y1="250" x2="395" y2="250" stroke="#1E3A8A" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="280" y1="350" x2="395" y2="300" stroke="#1E3A8A" stroke-width="2" marker-end="url(#a3)"/>
+  <line x1="780" y1="260" x2="895" y2="260" stroke="#0F766E" stroke-width="2" marker-end="url(#a3b)"/>
+
+  <text x="600" y="430" text-anchor="middle" font-size="13" fill="#475569">Objetivo: reemplazar el cálculo manual y facilitar decisiones de precio y volumen</text>
+</svg>

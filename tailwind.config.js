@@ -1,33 +1,31 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
-      colors: {
-        brand: {
-          primary: '#1E3A8A', // Azul profundo sobrio
-          accent: '#0F766E',  // Teal oscuro (solo CTA principal, métricas y activos)
-          'accent-hover': '#0D625C',
-        },
-        text: {
-          main: '#0F172A',      // Carbón principal
-          secondary: '#475569', // Gris pizarra secundario
-        },
-        canvas: '#FFFFFF',      // Fondo general
-        surface: '#F8FAFC',     // Fondo tarjetas
-        border: '#E2E8F0',      // Bordes 1px
-      },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
       },
-      boxShadow: {
-        xs: '0 1px 2px 0 rgba(15, 23, 42, 0.04)',
+      colors: {
+        // Tokens semánticos (compatibles con light y dark vía clases dark:)
+        canvas: 'var(--bg-canvas)',
+        surface: 'var(--bg-surface)',
+        border: 'var(--border-color)',
+        'text-main': 'var(--text-main)',
+        'text-secondary': 'var(--text-secondary)',
+        'brand-primary': 'var(--brand-primary)',
+        'brand-accent': 'var(--brand-accent)',
       },
-      borderRadius: {
-        lg: '8px',
-        xl: '12px',
+      keyframes: {
+        themeSpin: {
+          '0%': { transform: 'rotate(-35deg) scale(0.85)', opacity: '0.4' },
+          '100%': { transform: 'rotate(0deg) scale(1)', opacity: '1' },
+        },
+      },
+      animation: {
+        'theme-spin': 'themeSpin 220ms cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },
