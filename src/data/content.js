@@ -333,17 +333,17 @@ export const caseStudiesContent = {
       highlights: [
         'Revisión integral de soportes de gasto y consistencia normativa en plataforma PISIS.',
         'Modelos de seguimiento por departamento en Power BI y Excel avanzado.',
-        'Estandarización de trazabilidad bajo metodologías OKR / Hoshin Kanri.',
+        'Estandarización de trazabilidad bajo metodologías Cumplimiento Normativo.',
       ],
       // [CONFIRMAR] Verificar si el monto final a publicar es >$4.000 millones COP o >$480 millones según tu HV
       result:
-        'Procesos de reintegro al Tesoro Nacional por más de $4.000 millones COP [CONFIRMAR cifra exacta].',
+        'Procesos de reintegro al Tesoro Nacional por más de $4.000 millones COP',
       stack: [
         'Power BI',
         'Excel Avanzado',
         'PISIS',
         'Simuladores Financieros',
-        'OKR / Hoshin Kanri',
+        'Cumplimiento Normativo',
       ],
       demoUrl: null,
       repoUrl: null,
