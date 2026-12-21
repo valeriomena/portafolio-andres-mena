@@ -34,6 +34,7 @@ export const navLinks = [
   { label: 'Casos', href: '#casos' },
   { label: 'Cómo trabajo', href: '#proceso' },
   { label: 'Recursos', href: '#recursos' },
+  { label: 'Herramientas', href: '#herramientas' },
 ];
 
 export const heroContent = {
@@ -223,7 +224,6 @@ export const caseStudiesContent = {
         { src: '/images/yabal/ia-ocr-factura.gif', alt: 'GIF: carga asistida de factura con OCR de Gemini' },
         { src: '/images/yabal/ia-combos-promociones.gif', alt: 'GIF: generación de combos y promociones con IA' },
       ],
-      // Diagramas técnicos para el modal "Ver lógica ▸"
       diagrams: [
         {
           tab: 'Arquitectura',
@@ -293,7 +293,6 @@ export const caseStudiesContent = {
         { src: '/images/bliss/modulo-financiero.png', alt: 'Módulo financiero: punto de equilibrio y comisiones' },
         { src: '/images/bliss/vista-empleado-finanzas.gif', alt: 'GIF: vista de empleado y módulo financiero de Bliss Esmalté' },
       ],
-      // Diagramas técnicos para el modal "Ver lógica ▸"
       diagrams: [
         {
           tab: 'Arquitectura',
@@ -335,7 +334,6 @@ export const caseStudiesContent = {
         'Modelos de seguimiento por departamento en Power BI y Excel avanzado.',
         'Estandarización de trazabilidad bajo metodologías Cumplimiento Normativo.',
       ],
-      // [CONFIRMAR] Verificar si el monto final a publicar es >$4.000 millones COP o >$480 millones según tu HV
       result:
         'Procesos de reintegro al Tesoro Nacional por más de $4.000 millones COP',
       stack: [
@@ -421,6 +419,117 @@ export const resourcesContent = {
       title: 'Cómo armar un modelo de costos y precios sin perder margen',
       description:
         'Separa costos fijos, variables y mermas antes de definir tarifas, combos o promociones.',
+    },
+  ],
+};
+
+export const resources = [
+  {
+    id: 'fase-1-kpis-ventas-margen',
+    fase: 1,
+    faseLabel: 'Fase 1',
+    tituloCorto: 'KPIs semanales de ventas y margen para proteger tu caja',
+    titulo: 'Fase 1: KPIs semanales de ventas y margen para proteger tu caja',
+    resumen:
+      'Define un tablero mínimo de indicadores comerciales y de margen para detectar desvíos antes de que golpeen la liquidez.',
+    contenido:
+      'La mayoría de las PYMES no cierran por falta de esfuerzo ni de pasión, sino por tomar decisiones financieras desde la intuición y sin un control claro de sus números.\n\nEl error más frecuente es confundir facturación con salud operativa. Revisar ventas brutas al final del mes, o acumular decenas de métricas de vanidad sin cruce con descuentos, devoluciones y cobros reales, oculta problemas de rentabilidad cuando ya es tarde para corregir.\n\nEl criterio correcto es armar una rutina semanal corta con cuatro frentes: ventas netas, margen bruto por línea, cartera o recaudo efectivo y rotación de inventario. Cada indicador debe tener un dueño, un umbral de alerta y una acción concreta asignada.\n\nSin visibilidad semanal de estos datos no puedes anticipar faltantes de caja ni frenar fugas de margen a tiempo. El capital de trabajo se tensiona cuando vendes más a crédito o con promociones agresivas sin notar que el efectivo tarda en regresar.\n\nUn negocio que mide su margen cada semana protege su capital de trabajo antes de necesitar crédito de emergencia. Una vez que sabes qué mirar, el siguiente paso es revisar si tus precios y costos realmente sostienen ese margen.',
+    impactoCapitalTrabajo:
+      'Sin visibilidad semanal de ventas y margen no anticipas baches de liquidez ni alargas el ciclo de caja de forma saludable.',
+    conexionSiguienteFase:
+      'Continúa en la Fase 2 para convertir estos indicadores en un modelo de costos y precios que no erosione tu margen.',
+  },
+  {
+    id: 'fase-2-modelo-costos-precios',
+    fase: 2,
+    faseLabel: 'Fase 2',
+    tituloCorto: 'Modelos de costos y precios para sostener el margen real',
+    titulo: 'Fase 2: Modelos de costos y precios para sostener el margen real',
+    resumen:
+      'Estructura costos fijos, variables y ocultos para fijar precios y promos que defiendan la caja operativa.',
+    contenido:
+      'Muchas PYMES desaparecen porque defienden su propuesta con pasión, pero fijan precios por imitación o intuición sin auditar lo que realmente cuesta entregar el producto o servicio.\n\nEl error común es quedarse en el costo unitario de compra y dejar fuera mermas, comisiones de pasarela o canales, fletes, devoluciones, retrabajos y horas operativas no facturadas. Cuando el precio no absorbe esos rubros, el negocio trabaja a pérdida disfrazada de volumen.\n\nLa práctica rigurosa consiste en separar costos fijos de variables, calcular el punto de equilibrio real y simular escenarios antes de lanzar descuentos o combos. Un modelo de precios claro exige revisar margen de contribución, no solo porcentaje sobre factura.\n\nCada costo oculto o precio mal calculado erosiona de forma directa el capital de trabajo: el margen mal medido termina convirtiéndose en falta de caja para pagar nómina, proveedores o impuestos.\n\nDefender el margen en el modelo protege el capital de trabajo que financia la operación del mes siguiente. Cuando la lógica financiera ya está clara, llega el momento de evaluar si tus archivos siguen soportando el ritmo.',
+    impactoCapitalTrabajo:
+      'Los costos ocultos y los precios mal calculados consumen el capital de trabajo y restan capacidad de reinversión.',
+    conexionSiguienteFase:
+      'Pasa a la Fase 3 para identificar cuándo las hojas de Excel ya no sostienen el control y conviene dar el salto a un tablero o app web.',
+  },
+  {
+    id: 'fase-3-tablero-o-app-web',
+    fase: 3,
+    faseLabel: 'Fase 3',
+    tituloCorto: 'Cuándo pasar de Excel suelto a un tablero BI o una app web',
+    titulo: 'Fase 3: Cuándo pasar de Excel suelto a un tablero BI o una app web',
+    resumen:
+      'Evalúa el límite operativo de tus hojas de cálculo y decide cuándo automatizar reportes o construir software a medida.',
+    contenido:
+      'Las PYMES que operan por intuición suelen agravar el problema con archivos desconectados: versiones duplicadas, fórmulas rotas y cierres manuales que nadie audita a tiempo.\n\nEl error típico es forzar Excel como sistema transaccional cuando ya hay varios usuarios, múltiples fuentes de datos, validaciones críticas o necesidad de trazabilidad diaria. Tampoco conviene saltar a software complejo si el proceso base aún no tiene reglas claras.\n\nEl criterio para evolucionar es simple: usa hojas ordenadas para modelos acotados; migra a un tablero BI cuando necesites consolidar fuentes y lectura ejecutiva recurrente; construye una app web a medida cuando el flujo exija registros simultáneos, permisos, alertas o automatización con IA.\n\nLas hojas sueltas generan errores, retrasos y decisiones tardías que elevan la necesidad de capital de trabajo. Un sistema bien diseñado libera horas, reduce reprocesos y mejora la previsión de caja.\n\nEl capital de trabajo se cuida tanto con buenas finanzas como con una arquitectura que entregue datos confiables a tiempo. Si quieres aplicar esta secuencia en tu empresa, revisemos juntos tus tableros de control, modelos financieros o desarrollo web a medida.',
+    impactoCapitalTrabajo:
+      'Eliminar conciliaciones manuales y errores de archivo acorta retrasos de decisión y fortalece la previsión del capital de trabajo.',
+    conexionSiguienteFase:
+      'Agenda un diagnóstico para definir si tu prioridad inmediata es un tablero BI, un modelo financiero o una aplicación web con IA.',
+  },
+];
+
+export const toolsContent = {
+  eyebrow: 'Herramientas',
+  title: 'Herramientas para decidir con datos',
+  subtitle:
+    'Calculadoras rápidas para entender tu margen, tu capital de trabajo y tu ticket promedio antes de invertir en software.',
+  premise:
+    'La mayoría de las PYMES desaparecen porque no tienen control claro de sus finanzas y deciden por intuición.',
+  ctaLabel: 'Agendar diagnóstico',
+  items: [
+    {
+      id: 'precio',
+      tabLabel: 'Precio y punto de equilibrio',
+      titulo: 'Calculadora de Precio',
+      descripcion:
+        'Estima el precio sugerido según tu margen objetivo, el margen de contribución unitario, el punto de equilibrio y la ganancia proyectada.',
+      icono: 'Calculator',
+      inputs: [
+        { key: 'fixedCosts', label: 'Costo fijo mensual', suffix: 'COP', placeholder: 'Ej. 4500000' },
+        { key: 'variableUnitCost', label: 'Costo variable unitario', suffix: 'COP', placeholder: 'Ej. 35000' },
+        { key: 'volume', label: 'Volumen estimado mensual', suffix: 'uds', placeholder: 'Ej. 250' },
+        { key: 'targetMarginPct', label: 'Margen objetivo', suffix: '%', placeholder: '30' },
+      ],
+      formula:
+        'Precio sugerido = CVu ÷ (1 - Margen/100) · PE uds = CF ÷ (Precio - CVu) · PE $ = PE uds × Precio',
+    },
+    {
+      id: 'capital-trabajo',
+      tabLabel: 'Capital de trabajo',
+      titulo: 'Calculadora de Capital de Trabajo',
+      descripcion:
+        'Mide tu ciclo de caja, necesidad diaria de efectivo y capital de trabajo requerido para detectar tensiones de liquidez.',
+      icono: 'Landmark',
+      inputs: [
+        { key: 'monthlySales', label: 'Ventas mensuales promedio', suffix: 'COP', placeholder: 'Ej. 25000000' },
+        { key: 'fixedCosts', label: 'Costos fijos mensuales', suffix: 'COP', placeholder: 'Ej. 5000000' },
+        { key: 'variablePct', label: 'Costos variables (% ventas)', suffix: '%', placeholder: 'Ej. 45' },
+        { key: 'inventoryDays', label: 'Días de inventario', suffix: 'días', placeholder: '30' },
+        { key: 'receivableDays', label: 'Días de cobro a clientes', suffix: 'días', placeholder: '30' },
+        { key: 'payableDays', label: 'Días de pago a proveedores', suffix: 'días', placeholder: '30' },
+        { key: 'currentCash', label: 'Efectivo actual (opcional)', suffix: 'COP', placeholder: 'Opcional' },
+      ],
+      formula:
+        'Ciclo = Inv + Cobro - Pago · Costos = CF + Ventas×(%CV/100) · CT = Ciclo × (Costos ÷ 30)',
+    },
+    {
+      id: 'ticket-promedio',
+      tabLabel: 'Ticket promedio',
+      titulo: 'Calculadora de Ticket Promedio',
+      descripcion:
+        'Calcula tu ticket promedio, el margen por transacción y el impacto de subir o bajar el ticket un 10%.',
+      icono: 'Receipt',
+      inputs: [
+        { key: 'totalSales', label: 'Ventas totales del período', suffix: 'COP', placeholder: 'Ej. 18000000' },
+        { key: 'transactions', label: 'Número de transacciones', suffix: 'tx', placeholder: 'Ej. 300' },
+        { key: 'variablePerTx', label: 'Costo variable por transacción (opcional)', suffix: 'COP', placeholder: 'Opcional' },
+        { key: 'targetMarginPct', label: 'Margen objetivo', suffix: '%', placeholder: '30' },
+      ],
+      formula:
+        'Ticket = Ventas ÷ Tx · Variación ±10% = Ventas × (1 ± 0.10) · Tx equiv. = (Ventas × 0.10) ÷ Ticket',
     },
   ],
 };

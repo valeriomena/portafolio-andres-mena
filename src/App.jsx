@@ -5,6 +5,7 @@ import { Services } from './sections/Services';
 import { Process } from './sections/Process';
 import { CaseStudies } from './sections/CaseStudies';
 import { Resources } from './sections/Resources';
+import { Tools } from './sections/Tools';
 import { SocialProof } from './sections/SocialProof';
 import { ContactCTA } from './sections/ContactCTA';
 import { Footer } from './sections/Footer';
@@ -20,6 +21,7 @@ export function App() {
         <Process />
         <CaseStudies />
         <Resources />
+        <Tools />
         <SocialProof />
         <ContactCTA />
       </main>
