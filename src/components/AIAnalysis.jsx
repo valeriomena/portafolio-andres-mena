@@ -1,159 +1,238 @@
-import { useMemo, useRef, useState } from 'react';
-import { AlertTriangle, Loader2, RefreshCw, Sparkles, ArrowUpRight } from 'lucide-react';
+﻿import { useMemo, useRef, useState } from 'react';
 
-export function AIAnalysis({
-  tool,
+const analysisCache = new Map();
+
+function normalizeAnalysis(payload) {
+  const source = payload?.analysis && typeof payload.analysis === 'object'
+    ? payload.analysis
+    : payload;
+
+  if (!source || typeof source !== 'object') {
+    return null;
+  }
+
+  const summary = typeof source.summary === 'string' ? source.summary.trim() : '';
+  const diagnosis = typeof source.diagnosis === 'string' ? source.diagnosis.trim() : '';
+  const risks = Array.isArray(source.risks)
+    ? source.risks.map((item) => String(item).trim()).filter(Boolean)
+    : [];
+  const actions = Array.isArray(source.actions)
+    ? source.actions.map((item) => String(item).trim()).filter(Boolean)
+    : [];
+  const cta = typeof source.cta === 'string' ? source.cta.trim() : '';
+
+  if (!summary && !diagnosis && risks.length === 0 && actions.length === 0) {
+    return null;
+  }
+
+  return { summary, diagnosis, risks, actions, cta };
+}
+
+export default function AIAnalysis({
+  toolId,
+  id,
+  toolName,
   inputs = {},
+  results,
   outputs = {},
-  disabled = false,
+  onScheduleClick,
   ctaHref = '#contacto',
-  ctaLabel = 'Agendar diagnóstico',
-  onCtaClick,
 }) {
-  const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
-  const [result, setResult] = useState(null);
-  const [errorMsg, setErrorMsg] = useState('');
-  const cacheRef = useRef(new Map());
+  const effectiveResults = results && typeof results === 'object' ? results : outputs;
 
-  const cacheKey = useMemo(
-    () => JSON.stringify({ tool, inputs, outputs }),
-    [tool, inputs, outputs]
-  );
+  const resolvedToolId = useMemo(() => {
+    const raw = toolId ?? id ?? toolName ?? 'calculadora-financiera';
+    return String(raw).trim() || 'calculadora-financiera';
+  }, [toolId, id, toolName]);
 
-  async function runAnalysis() {
-    if (disabled || status === 'loading') return;
+  const resolvedToolName = useMemo(() => {
+    const raw = toolName ?? toolId ?? id ?? 'Herramienta financiera';
+    return String(raw).trim() || 'Herramienta financiera';
+  }, [toolName, toolId, id]);
 
-    if (cacheRef.current.has(cacheKey)) {
-      setResult(cacheRef.current.get(cacheKey));
-      setErrorMsg('');
+  const cacheKey = useMemo(() => {
+    return JSON.stringify({
+      toolId: resolvedToolId,
+      inputs: inputs || {},
+      results: effectiveResults || {},
+    });
+  }, [resolvedToolId, inputs, effectiveResults]);
+
+  const [status, setStatus] = useState('idle');
+  const [analysis, setAnalysis] = useState(null);
+  const [errorMessage, setErrorMessage] = useState('');
+  const abortRef = useRef(null);
+
+  async function handleAnalyze() {
+    if (analysisCache.has(cacheKey)) {
+      setAnalysis(analysisCache.get(cacheKey));
+      setErrorMessage('');
       setStatus('success');
       return;
     }
 
+    if (abortRef.current) {
+      abortRef.current.abort();
+    }
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     setStatus('loading');
-    setErrorMsg('');
+    setErrorMessage('');
 
     try {
       const response = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tool, inputs, outputs }),
+        signal: controller.signal,
+        body: JSON.stringify({
+          toolId: resolvedToolId,
+          toolName: resolvedToolName,
+          inputs: inputs || {},
+          results: effectiveResults || {},
+        }),
       });
 
-      const data = await response.json().catch(() => null);
+      const data = await response.json().catch(() => ({}));
 
-      if (!response.ok || !data || !data.resumen) {
-        const msg =
-          data?.fallback ||
-          data?.error ||
-          'Análisis IA no disponible. Revisa los resultados manualmente.';
-        setErrorMsg(msg);
-        setStatus('error');
-        return;
+      if (!response.ok) {
+        throw new Error(
+          data?.error || 'Análisis IA no disponible. Revisa los resultados manualmente.'
+        );
       }
 
-      const normalized = {
-        resumen: data.resumen,
-        recomendaciones: Array.isArray(data.recomendaciones) ? data.recomendaciones : [],
-        alerta: data.alerta || null,
-      };
+      const normalized = normalizeAnalysis(data);
+      if (!normalized) {
+        throw new Error('La respuesta de IA no tiene el formato esperado.');
+      }
 
-      cacheRef.current.set(cacheKey, normalized);
-      setResult(normalized);
+      analysisCache.set(cacheKey, normalized);
+      setAnalysis(normalized);
       setStatus('success');
-    } catch {
-      setErrorMsg('Análisis IA no disponible. Revisa los resultados manualmente.');
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
       setStatus('error');
+      setErrorMessage(
+        err?.message || 'Análisis IA no disponible. Revisa los resultados manualmente.'
+      );
     }
   }
 
   return (
-    <div
-      aria-live="polite"
-      className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-slate-900 dark:border-teal-800/70 dark:bg-teal-900/20 dark:text-slate-100"
-    >
+    <div className="mt-4 rounded-xl border border-slate-700/70 bg-slate-900/70 p-4 text-left">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Sparkles aria-hidden="true" className="h-4 w-4 text-[#0F766E] dark:text-teal-400"/>
-          <span className="text-xs font-semibold uppercase tracking-wide">
-            Análisis con IA
-          </span>
+        <div>
+          <h4 className="text-sm font-semibold text-white">Análisis con IA</h4>
+          <p className="text-xs text-slate-400">
+            Lectura ejecutiva de márgenes, liquidez y próximos pasos para PYMES.
+          </p>
         </div>
 
         <button
           type="button"
-          onClick={runAnalysis}
-          disabled={disabled || status === 'loading'}
-          title={disabled ? 'Completa los campos obligatorios para analizar' : 'Analizar con IA'}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3.5 py-1.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={handleAnalyze}
+          disabled={status === 'loading'}
+          className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {status === 'loading' ? (
-            <>
-              <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin"/>
-              <span>Analizando...</span>
-            </>
-          ) : (
-            <span>Analizar con IA</span>
-          )}
+          {status === 'loading'
+            ? 'Analizando...'
+            : status === 'success'
+              ? 'Actualizar análisis'
+              : 'Analizar con IA'}
         </button>
       </div>
 
-      {status === 'idle' && (
-        <p className="mt-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-          {disabled
-            ? 'Completa los datos obligatorios de la calculadora para habilitar el análisis.'
-            : 'Genera una lectura ejecutiva de tus números y 2-3 acciones concretas sin exponer tu API key.'}
-        </p>
-      )}
-
       {status === 'error' && (
-        <div className="mt-3 space-y-2.5">
-          <p className="text-xs font-medium text-amber-900 dark:text-amber-200">{errorMsg}</p>
-          <button
-            type="button"
-            onClick={runAnalysis}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-teal-700/30 bg-white/80 px-3 py-1.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-white dark:border-teal-500/40 dark:bg-slate-900/70 dark:text-slate-100"
-          >
-            <RefreshCw aria-hidden="true" className="h-3.5 w-3.5"/>
-            <span>Reintentar</span>
-          </button>
+        <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200">
+          <p>{errorMessage || 'Análisis IA no disponible. Revisa los resultados manualmente.'}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleAnalyze}
+              className="rounded-md border border-amber-300/40 px-3 py-1.5 text-xs font-medium text-amber-100 hover:bg-amber-400/10"
+            >
+              Reintentar
+            </button>
+            {onScheduleClick ? (
+              <button
+                type="button"
+                onClick={onScheduleClick}
+                className="rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
+              >
+                Agendar diagnóstico
+              </button>
+            ) : (
+              <a
+                href={ctaHref}
+                className="rounded-md bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
+              >
+                Agendar diagnóstico
+              </a>
+            )}
+          </div>
         </div>
       )}
 
-      {status === 'success' && result && (
-        <div className="mt-3 space-y-3 text-xs leading-relaxed">
-          {result.alerta && (
-            <div
-              role="alert"
-              className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200"
-            >
-              <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0"/>
-              <span>{result.alerta}</span>
+      {status === 'success' && analysis && (
+        <div className="mt-4 space-y-3 text-sm text-slate-200">
+          {analysis.summary && (
+            <p className="font-medium text-white">{analysis.summary}</p>
+          )}
+
+          {analysis.diagnosis && (
+            <p className="text-slate-300">{analysis.diagnosis}</p>
+          )}
+
+          {analysis.risks.length > 0 && (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
+                Riesgos clave
+              </p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">
+                {analysis.risks.map((risk, idx) => (
+                  <li key={idx}>{risk}</li>
+                ))}
+              </ul>
             </div>
           )}
 
-          <p className="font-medium text-slate-900 dark:text-slate-100">{result.resumen}</p>
-
-          {result.recomendaciones.length > 0 && (
-            <ul className="list-disc space-y-1 pl-4 text-slate-800 dark:text-slate-200">
-              {result.recomendaciones.map((item, idx) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
+          {analysis.actions.length > 0 && (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-sky-300">
+                Acciones recomendadas
+              </p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-slate-300">
+                {analysis.actions.map((action, idx) => (
+                  <li key={idx}>{action}</li>
+                ))}
+              </ul>
+            </div>
           )}
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+            <span className="text-xs text-slate-400">
+              {analysis.cta || '¿Quieres validar estos números en tu operación?'}
+            </span>
+            {onScheduleClick ? (
+              <button
+                type="button"
+                onClick={onScheduleClick}
+                className="rounded-md bg-sky-600/90 px-3 py-1.5 text-xs font-medium text-white hover:bg-sky-500"
+              >
+                Agendar diagnóstico
+              </button>
+            ) : (
+              <a
+                href={ctaHref}
+                className="rounded-md bg-sky-600/90 px-3 py-1.5 text-xs font-medium text-white hover:bg-sky-500"
+              >
+                Agendar diagnóstico
+              </a>
+            )}
+          </div>
         </div>
       )}
-
-      <div className="mt-3 border-t border-teal-200/80 pt-2.5 dark:border-teal-800/60">
-        <a
-          href={ctaHref}
-          onClick={onCtaClick}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E3A8A] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] dark:text-sky-400"
-        >
-          <span>{ctaLabel}</span>
-          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5"/>
-        </a>
-      </div>
     </div>
   );
 }
